@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  
+  <title>Flower Memories ♡</title>
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "DM Sans", sans-serif;
+    }
+    
+    body {
+      background: #f7b6d5;
+      color: #71465e;
+      overflow-x: hidden;
+    }
+    
+    button {
+      font: inherit;
+    }
+    
+    .page {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    
+    .app {
+      width: min(430px, 100%);
+      min-height: 92vh;
+      position: relative;
+      overflow: hidden;
+      border-radius: 34px;
+      background: linear-gradient(180deg,
+          #ffdbea,
+          #f7afd1 52%,
+          #ffe9f3);
+      box-shadow: 0 25px 70px #7b3f5b30;
+    }
+    
+    .top {
+      height: 65px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .logo {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+    
+    .sound {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      background: #fff8;
+      color: #81506a;
+      cursor: pointer;
+    }
+    
+    section {
+      display: none;
+      min-height: calc(92vh - 65px);
+      padding: 20px 25px 35px;
+      position: relative;
+    }
+    
+    section.active {
+      display: block;
+    }
+    
+    .hero {
+      text-align: center;
+      padding-top: 38px;
+    }
+    
+    .kicker {
+      font-size: 10px;
+      letter-spacing: 4px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    
+    h1,
+    h2 {
+      font-family: "Playfair Display", serif;
+      color: #75435d;
+    }
+    
+    h1 {
+      font-size: 31px;
+      line-height: 1.15;
+      margin: 0;
+    }
+    
+    .lead {
+      font-size: 12px;
+      line-height: 1.7;
+      opacity: .75;
+      margin: 14px auto;
+      max-width: 290px;
+    }
+    
+    .frame {
+      margin: 25px auto 20px;
+      width: 92%;
+      aspect-ratio: 1/1.08;
+      border-radius: 28px;
+      padding: 11px;
+      background: #ffc6df;
+      box-shadow: 0 18px 35px #9e50733d;
+    }
+    
+    .framein {
+      height: 100%;
+      border-radius: 20px;
+      border: 1px solid #fff9;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 34%,
+          #fff1f7 0 10%,
+          transparent 11%),
+        linear-gradient(145deg, #f9a8cb, #ffdce9);
+    }
+    
+    .framein:after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid #fff9;
+      border-radius: 14px;
+    }
+    
+    .flower {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 92px;
+      filter: drop-shadow(0 14px 12px #8d486344);
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      50% {
+        transform: translateY(-9px) rotate(2deg);
+      }
+    }
+    
+    .badge {
+      position: absolute;
+      left: 17px;
+      top: 15px;
+      font-size: 8px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      z-index: 2;
+    }
+    
+    .badge i {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: #e7689e;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+    
+    .date {
+      position: absolute;
+      bottom: 16px;
+      left: 0;
+      right: 0;
+      font-size: 8px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      z-index: 2;
+    }
+    
+    .cta {
+      border: 0;
+      background: #fff5fa;
+      color: #8a5570;
+      border-radius: 99px;
+      padding: 14px 25px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      box-shadow: 0 12px 25px #9e527430;
+      cursor: pointer;
+    }
+    
+    .secondary {
+      background: #ffffff55;
+      margin-top: 10px;
+    }
+    
+    .dots {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 8px;
+      letter-spacing: 5px;
+    }
+    
+    .dots b {
+      color: #c96b98;
+    }
+    
+    .note {
+      background: #fff8fb;
+      border-radius: 28px;
+      padding: 25px 21px;
+      box-shadow: 0 20px 45px #7c3d5930;
+      margin-top: 25px;
+    }
+    
+    .note h2 {
+      font-size: 25px;
+      margin: 4px 0 15px;
+    }
+    
+    .note p {
+      font-size: 13px;
+      line-height: 1.9;
+      margin: 9px 0;
+    }
+    
+    .sign {
+      font-weight: 700;
+      margin-top: 18px;
+    }
+    
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 22px 0;
+    }
+    
+    .photo {
+      height: 170px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #ffc5df, #f4a2c8);
+      display: grid;
+      place-items: center;
+      font-size: 45px;
+      box-shadow: 0 12px 25px #9e527325;
+      overflow: hidden;
+    }
+    
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    
+    .photo span {
+      font-size: 10px;
+      letter-spacing: 1px;
+      margin-top: -30px;
+    }
+    
+    .timeline {
+      margin: 25px 0;
+    }
+    
+    .memory {
+      display: flex;
+      gap: 12px;
+      margin: 16px 0;
+    }
+    
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #d66b9c;
+      margin-top: 6px;
+      flex: none;
+    }
+    
+    .memory h3 {
+      font-size: 13px;
+      margin: 0 0 4px;
+    }
+    
+    .memory p {
+      font-size: 11px;
+      line-height: 1.6;
+      margin: 0;
+      opacity: .75;
+    }
+    
+    .back {
+      border: 0;
+      background: transparent;
+      color: #88546e;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 5px;
+    }
+    
+    .final {
+      text-align: center;
+      padding-top: 70px;
+    }
+    
+    .final .big {
+      font-size: 76px;
+      animation: float 3s infinite;
+    }
+    
+    .final h2 {
+      font-size: 30px;
+    }
+    
+    .heart {
+      font-size: 28px;
+      letter-spacing: 5px;
+    }
+    
+    .petals {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    
+    .petal {
+      position: absolute;
+      top: -30px;
+      font-size: 16px;
+      animation: fall linear infinite;
+      opacity: .6;
+    }
+    
+    @keyframes fall {
+      to {
+        transform: translateY(850px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    .credit {
+      text-align: center;
+      font-size: 8px;
+      opacity: .5;
+      letter-spacing: 1px;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+
+<body>
+  
+  <div class="page">
+    
+    <main class="app">
+      
+      <header class="top">
+        
+        <div class="logo">
+          FLOWER MEMORIES
+        </div>
+        
+        <button class="sound" id="sound">
+          ♫
+        </button>
+        
+      </header>
+      
+      <div class="petals" id="petals"></div>
+      
+      
+      <!-- ================= HOME ================= -->
+      
+      <section id="home" class="active">
+        
+        <div class="hero">
+          
+          <div class="kicker">
+            A LITTLE TAPI BIG SURPRISE FOR YOU
+          </div>
+          
+          <h1>
+            Something sepele<br>
+            is waiting 🌷
+          </h1>
+          
+          <p class="lead">
+            Ada satu bunga kecil
+            yg pengen kukasih buat kamu ci😹.
+          </p>
+          
+          <p class="lead">play lagunya dlu ci, dipojok kanan atas</p>
+          
+          
+          <div class="frame">
+            
+            <div class="framein">
+              
+              <div class="badge">
+                <i></i>
+                camera tersembunyi
+              </div>
+              
+              <div class="flower">
+                🌷
+              </div>
+              
+              <div class="date">
+                MEMORY 18•08•26
+              </div>
+              
+            </div>
+            
+          </div>
+          
+          
+          <button class="cta" onclick="go('note')">
+            Lanjut ci →
+          </button>
+          
+          <br>
+        
+          
+          <div class="dots">
+            ● <b>●</b> ● ●
+          </div>
+          
+        </div>
+        
+      </section>
+      
+      
+      
+      <!-- ================= NOTE ================= -->
+      
+      <section id="note">
+        
+        <button class="back" onclick="go('home')">
+          ← BACK
+        </button>
+        
+        <div class="note">
+          
+          <div style="font-size:36px">
+            💐
+          </div>
+          
+          <h2>
+            Happy Birthday, Aci!
+          </h2>
+          
+          <p>
+            Selamat nambah umur!🎂
+          </p>
+          
+          <p>
+            Semoga hari ini menjadi awal dari banyak hal baik.
+            Semoga semua yang kamu semogakan
+            pelan-pelan menjadi nyata.
+          </p>
+          
+          <p>dikit aja pesan nya</p>
+          
+          <p>
+            moga kedepannya umurnya lebih berkah ya ci. 🌸
+          </p>
+          
+          <p class="sign">
+            sender,<br>
+            ipin
+          </p>
+          
+        </div>
+        
+        <button class="cta" style="margin-top:18px" onclick="go('memories')">
+        
+          next lagi ci →
+          
+        </button>
+        
+      </section>
+      
+      
+      
+      <!-- ================= MEMORIES ================= -->
+      
+      <section id="memories">
+        
+        <button class="back" onclick="go('note')">
+          ← BACK
+        </button>
+        
+        <div class="kicker">
+          LITTLE MEMORIES
+        </div>
+        
+        <h2 style="font-size:29px;margin:8px 0">
+          Our tiny gallery 📸
+        </h2>
+        
+        <p class="lead" style="margin-left:0">
+          cuma ada 1 kan ngasihnya cuma 1.
+        </p>
+        
+        
+        <div class="gallery">
+          
+          <div class="photo">
+            <img src="foto1.jpg" alt="Photo 1" width="300">
+          </div>
+          
+          
+        </div>
+        
+        
+        <div class="timeline">
+          
+          <div class="memory">
+            
+            <div class="dot"></div>
+            
+            <div>
+              
+              <h3>
+                foto pertama
+              </h3>
+              
+              <p>
+                dikasih aci.
+              </p>
+              
+            </div>
+            
+          </div>
+          
+          
+          <div class="memory">
+            
+            <div class="dot"></div>
+            
+            <div>
+              
+              <h3>
+                foto kedua
+              </h3>
+              
+              <p>
+                gada🗿.
+              </p>
+              
+            </div>
+            
+          </div>
+          
+        </div>
+        
+        
+        <button class="cta" onclick="go('final')">
+          lagi lagi ci →
+        </button>
+        
+      </section>
+      
+      
+      
+      <!-- ================= FINAL ================= -->
+      
+      <section id="final">
+        
+        <div class="final">
+          
+          <div class="big">
+            🌷
+          </div>
+          
+          <div class="kicker">
+            ONE LAST FLOWER
+          </div>
+          
+          <h2>
+            For you, always.
+          </h2>
+          
+          <p class="lead">
+            
+            klo kmu pengen buka halaman
+            ini lagi, moga kmu tetap ingat bahwa
+            pernah ada seseorang yang mendoakanmu
+            dengan tulus.
+            anjay🗿
+            
+          </p>
+          
+          <div class="heart">
+            ♡ ♡ ♡
+          </div>
+          
+          <button class="cta" onclick="go('home')" style="margin-top:25px">
+          
+            START AGAIN ↻
+            
+          </button>
+          
+          <div class="credit">
+            MADE WITH TULUS • 2026
+          </div>
+          
+        </div>
+        
+      </section>
+      
+      
+    </main>
+    
+  </div>
+  
+  
+  
+  <!-- ================= MUSIK ================= -->
+  
+  <audio id="audio" loop src="wildflower.mp3">
+  </audio>
+  
+  
+  
+  <script>
+    /* ================= PINDAH HALAMAN ================= */
+    
+    const sections =
+      document.querySelectorAll("section");
+    
+    function go(id) {
+      
+      sections.forEach(section => {
+        
+        section.classList.toggle(
+          "active",
+          section.id === id
+        );
+        
+      });
+      
+      window.scrollTo(0, 0);
+    }
+    
+    
+    
+    /* ================= ANIMASI BUNGA ================= */
+    
+    const petals =
+      document.getElementById("petals");
+    
+    for (let i = 0; i < 20; i++) {
+      
+      let x =
+        document.createElement("span");
+      
+      x.className = "petal";
+      
+      x.textContent = ["🌸", "✿", "♡", "🌷"]
+        [Math.floor(Math.random() * 4)];
+      
+      x.style.left =
+        Math.random() * 100 + "%";
+      
+      x.style.animationDuration =
+        5 + Math.random() * 8 + "s";
+      
+      x.style.animationDelay = -Math.random() * 10 + "s";
+      
+      petals.appendChild(x);
+      
+    }
+    
+    
+    
+    /* ================= MUSIK ================= */
+    
+    const audio =
+      document.getElementById("audio");
+    
+    const sound =
+      document.getElementById("sound");
+    
+    let playing = false;
+    
+    sound.onclick = async () => {
+      
+      if (!audio.getAttribute("src")) {
+        
+        alert(
+          "Masukkan file musik bernama music.mp3 ke folder website."
+        );
+        
+        return;
+      }
+      
+      if (playing) {
+        
+        audio.pause();
+        
+        sound.textContent = "♫";
+        
+      } else {
+        
+        await audio.play();
+        
+        sound.textContent = "❚❚";
+        
+      }
+      
+      playing = !playing;
+      
+    };
+  </script>
+  
+</body>
+
+</html>
